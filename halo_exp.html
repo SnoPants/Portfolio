@@ -6,75 +6,74 @@
   <title>Halo Experience</title>
   <meta name="robots" content="noai, noimageai">
   <meta name="CCBot" content="nofollow">
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Rajdhani&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="site.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
-<body>
-    <header>
-      <button class="back-button" onclick="history.back()">← Back</button>
-      <img src="assets/icons/ds_logo_white.png" alt="Experience1" class="logo" style="width: 75px; height: auto;" />
-      <img src="assets/icons/halo_studios.png" alt="Halo Studios" class="logo" />
-      <nav>
-        <a href="index.html">Home</a>
-        <div class="dropdown">
-          <button class="dropbtn">Experience</button>
-          <div class="dropdown-content">
-            <a href="shrapnel_exp.html">Neon Machine</a>
-            <a href="byu_exp.html">BYU</a>
-          </div>
-        </div>
-        <div class="dropdown">
-        <button class="dropbtn">Projects</button>
-          <div class="dropdown-content">
-            <a href ="pipeline_scripting.html">Pipeline & Scripting</a>
-            <a href="https://github.com/SnoPants/ds_studio_pip/tree/main">DS Studio</a>
+<body class="site page">
+  <header>
+    <a href="index.html" class="brand" aria-label="DS Studio home">
+      <img src="assets/icons/ds_logo_white.png" alt="DS Studio" class="logo" />
+    </a>
+    <nav>
+      <a href="index.html" class="nav-home">Home</a>
+      <div class="dropdown">
+        <button type="button" class="dropbtn" aria-expanded="false" aria-controls="menu-experience">
+          Experience <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-content" id="menu-experience">
+          <a href="halo_exp.html" aria-current="page">Halo Studios</a>
+          <a href="shrapnel_exp.html">Neon Machine</a>
+          <a href="byu_exp.html">BYU</a>
         </div>
       </div>
-      </nav>
-    </header>
-
-    <section class ="blog">
-      <img src="assets/icons/halo_logo.PNG" alt="Halo Campaign Evolved" class="exp_logo" />
-      <div class="video-wrapper">
-        <iframe width="1840" height="1035" src="https://www.youtube.com/embed/0MxBFXH2a_U?si=vAUjSLaIIyq2-mHA" title="Halo: Campaign Evolved | Story Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="dropdown">
+        <button type="button" class="dropbtn" aria-expanded="false" aria-controls="menu-projects">
+          Projects <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-content" id="menu-projects">
+          <a href="pipeline_scripting.html">Pipeline & Scripting</a>
+          <a href="https://github.com/SnoPants/ds_studio_pip/tree/main">DS Studio</a>
+        </div>
       </div>
+    </nav>
+  </header>
 
-      <div class="video-caption">Visit the <a href="https://store.steampowered.com/app/2806050/Halo_Campaign_Evolved/" class="custom-link" target="_blank" style="font-size: 0.9rem;">Steam Page</a> to learn more about the project I’m currently involved in.</div>
-
-      <p id="about">
-        Halo: Campaign Evolved was my first project at Halo Studios. I contributed to technical animation and character systems on a modern reimagining of a classic title. For more detailed information about my specific contributions, please check out the <a href="halo_breakdown.html" class="custom-link">Breakdown</a> page.
-      </p>
+  <main class="page-main">
+    <section class="panel page-hero">
+      <div class="hero-text">
+        <p class="hero-kicker">Experience</p>
+        <h1 class="hero-title has-logo"><img src="assets/icons/halo_studios.png" alt="Halo Studios" class="hero-logo" /></h1>
+        <p class="hero-role">Technical Artist</p>
+        <p class="hero-meta">December 2024 - Present</p>
+      </div>
     </section>
 
-  <script>
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('active');
-    }
-    
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
-    }
-    
-    // optional: close with Escape key
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
-
-  <div id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
+    <section class="panel">
+      <div class="panel-head">
+        <h2><img src="assets/icons/halo_logo.PNG" alt="Halo Campaign Evolved" class="block-logo" /></h2>
+        <a href="halo_breakdown.html" class="button">Breakdown <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="media"><iframe src="https://www.youtube.com/embed/0MxBFXH2a_U?si=vAUjSLaIIyq2-mHA" title="Halo: Campaign Evolved | Story Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="video-caption">Visit the <a href="https://store.steampowered.com/app/2806050/Halo_Campaign_Evolved/" class="custom-link" target="_blank">Steam Page</a> to learn more about the project I’m currently involved in.</p>
+      <div class="prose">
+        <p>
+          Halo: Campaign Evolved was my first project at Halo Studios. I contributed to technical animation and character systems on a modern reimagining of a classic title. For more detailed information about my specific contributions, please check out the <a href="halo_breakdown.html" class="custom-link">Breakdown</a> page.
+        </p>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <img src="assets/icons/ds_logo_white.png" alt="My Demo Reel" class="logo" />
+    <img src="assets/icons/ds_logo_white.png" alt="DS Studio" class="logo" />
     <div class="social-links">
       <a href="https://www.linkedin.com/in/andrew-de-spain/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
       <a href="mailto:drewnimaticanim@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
     </div>
     <p>© 2026 DS Studio</p>
   </footer>
-    
+
+  <script src="site.js?v=1"></script>
+</body>
+</html>

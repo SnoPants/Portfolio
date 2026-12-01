@@ -1,0 +1,618 @@
+/* Homepage-only layout. Loaded after style.css and site.css by index.html only.
+   Every rule is scoped under body.home so the other pages are unaffected. */
+
+.home {
+  --gap: 1rem;
+  --panel-bg: #1a1a1a;
+  --panel-border: #2a2a2a;
+  --row-hover: #232323;
+  --text: #e0e0e0;
+  --text-dim: #a8a8a8;
+  --muted: #848484;
+  --accent: #00ffff;
+  --hover: rgb(152, 233, 91);
+}
+
+/* Header styles live in site.css (shared by every page). */
+
+/* ---------- Bento grid ---------- */
+
+.home .bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "reel    reel    intro"
+    "divider divider divider"
+    "exp     art     tools";
+  gap: var(--gap);
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--gap) clamp(0.75rem, 2vw, 1.5rem) 2rem;
+  box-sizing: border-box;
+}
+
+.home .panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem;
+  font-size: 1rem;
+  text-align: left;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+}
+
+.home .panel-title {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Top half is unboxed: the reel spans its full column edge to edge; the bio text lines up
+   with the content of the boxed panel below it. */
+.home .panel-reel,
+.home .panel-intro {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.home .panel-reel {
+  padding: 0;
+}
+
+.home .panel-intro {
+  padding-block: 0;
+}
+
+.home .panel-intro { grid-area: intro; }
+.home .panel-reel  { grid-area: reel; }
+.home .panel-exp   { grid-area: exp; }
+.home .panel-tools { grid-area: tools; }
+.home .panel-art   { grid-area: art; }
+
+/* Faded rule between the top and bottom halves (matches header::after). */
+.home .bento-divider {
+  grid-area: divider;
+  height: 1.6px;
+  margin: 1.5rem 0;
+  background: linear-gradient(to right, transparent, #545454, transparent);
+}
+
+/* ---------- Intro panel ---------- */
+
+.home .intro-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home .intro-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--panel-border);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.home .intro-stack li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.home .intro-stack img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+.home .intro-name {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.home .intro-title {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.home .intro-bio {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.home .intro-bio p {
+  margin: 0 0 0.75rem;
+}
+
+.home .intro-bio p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1440px) {
+  .home .intro-bio {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+.home .intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.home .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.55em 1.1em;
+}
+
+.home .button-icon {
+  padding: 0.55em 0.8em;
+  font-size: 1.15rem;
+}
+
+.home .button:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Reel panel ---------- */
+
+.home .reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.home .reel-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.home .panel-reel .video-caption {
+  margin: 0.6rem 0 0;
+  text-align: left;
+}
+
+/* ---------- Link rows (experience + tools) ---------- */
+
+.home .link-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .link-list li {
+  flex: 1;
+  display: flex;
+}
+
+.home .link-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.home .link-row:hover {
+  background-color: var(--row-hover);
+  transform: translateY(-2px);
+}
+
+.home .row-media {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8.5rem;
+  height: 3rem;
+}
+
+.home .row-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.home .row-thumb {
+  width: 5.25rem;
+  height: 3.25rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+}
+
+.home .row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home .row-thumb.is-logo img {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+}
+
+.home .row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.home .row-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.home .row-title i {
+  font-size: 0.7em;
+  margin-left: 0.3em;
+  color: var(--muted);
+}
+
+.home .row-sub {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+.home .row-meta {
+  font-size: 0.9rem;
+  color: #7e7e7e;
+}
+
+.home .link-row:hover .row-title {
+  color: var(--hover);
+}
+
+/* ---------- Art panel ---------- */
+
+.home .panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.home .panel-head .panel-title {
+  margin: 0;
+}
+
+.home .panel-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.home .panel-link i {
+  font-size: 0.75em;
+  margin-left: 0.2em;
+}
+
+.home .panel-link:hover {
+  color: var(--hover);
+}
+
+/* Height 0 + flex-grow: the art panel fills the row height set by its neighbours
+   instead of growing with the number of tiles, and scrolls inside. */
+.home .art-scroll {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 12rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+.home .art-scroll.has-more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+}
+
+.home .art-scroll.has-more-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 3rem);
+}
+
+.home .art-scroll.has-more.has-more-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+.home .art-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.home .art-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.home .art-thumb:focus-visible {
+  outline-offset: -2px;
+}
+
+.home .art-thumb img,
+.home .art-thumb .art-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: brightness(0.9);
+  transform: scale(var(--zoom, 1));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.home .art-thumb .art-frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.home .art-thumb .art-frame.is-ready {
+  opacity: 1;
+}
+
+.home .art-thumb:hover img,
+.home .art-thumb:focus-visible img,
+.home .art-thumb:hover .art-frame,
+.home .art-thumb:focus-visible .art-frame {
+  transform: scale(calc(var(--zoom, 1) * 1.06));
+  filter: brightness(1.05);
+}
+
+.home .art-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.25rem 0.5rem 0.35rem;
+  overflow: hidden;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.home .art-thumb:hover .art-title,
+.home .art-thumb:focus-visible .art-title {
+  opacity: 1;
+}
+
+.home .art-play {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.7rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home .art-play i {
+  margin-left: 2px; /* optically centre the triangle */
+}
+
+.home .art-more {
+  align-self: center;
+  margin-top: 0.75rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.home .art-more[hidden] {
+  display: none;
+}
+
+/* ---------- Lightbox ---------- */
+
+.home .lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 90vw;
+  margin: 0;
+}
+
+.home #lightbox-img {
+  max-height: 82vh;
+}
+
+.home #lightbox-video {
+  display: block;
+  max-width: 90vw;
+  max-height: 82vh;
+  background: #000;
+  cursor: auto;
+}
+
+.home #lightbox-video[hidden] {
+  display: none;
+}
+
+.home #lightbox-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  color: var(--text);
+  background: rgba(18, 18, 18, 0.9);
+  border-radius: 6px;
+}
+
+.home #lightbox-caption[hidden] {
+  display: none;
+}
+
+.home #lightbox-link {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.home #lightbox-link:hover {
+  color: var(--hover);
+}
+
+/* ---------- Focus + motion ---------- */
+
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    transition: none !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .home .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "intro   intro"
+      "reel    reel"
+      "divider divider"
+      "exp     tools"
+      "art     art";
+  }
+
+  /* Stacked and unboxed: a little extra air between the bio and the reel. */
+  .home .panel-reel {
+    margin-top: 1rem;
+  }
+
+  .home .art-scroll {
+    flex: none;
+    height: auto;
+    max-height: 26rem;
+  }
+
+  .home .art-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home .bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "reel" "divider" "exp" "tools" "art";
+    gap: 0.75rem;
+  }
+
+  .home .bento-divider {
+    margin: 0.75rem 0;
+  }
+
+  .home .panel {
+    padding: 1rem;
+  }
+
+  .home .panel-reel {
+    padding: 0;
+  }
+
+  .home .panel-intro {
+    padding-block: 0;
+  }
+
+  .home .row-media {
+    width: 6.5rem;
+  }
+
+  /* Mobile: no inner scroll box; first 9 tiles, then "Show more". */
+  .home .art-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .home .art-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home .art-grid:not(.show-all) > :nth-child(n + 10) {
+    display: none;
+  }
+}

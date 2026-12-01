@@ -6,94 +6,74 @@
   <title>Shrapnel Experience</title>
   <meta name="robots" content="noai, noimageai">
   <meta name="CCBot" content="nofollow">
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Rajdhani&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="site.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
-<body>
-    <header>
-      <button class="back-button" onclick="history.back()">← Back</button>
-      <img src="assets/icons/ds_logo_white.png" alt="Shrapnel" class="logo" style="width: 75px; height: auto;" />
-      <h2 class="header-studio-name">Neon Machine Inc.</h2>
-      <nav>
-        <a href="index.html">Home</a>
-        <div class="dropdown">
-          <button class="dropbtn">Experience</button>
-          <div class="dropdown-content">
-            <a href="halo_exp.html">Halo Studios</a>
-            <a href="byu_exp.html">BYU</a>
-          </div>
-        </div>
+<body class="site page">
+  <header>
+    <a href="index.html" class="brand" aria-label="DS Studio home">
+      <img src="assets/icons/ds_logo_white.png" alt="DS Studio" class="logo" />
+    </a>
+    <nav>
+      <a href="index.html" class="nav-home">Home</a>
       <div class="dropdown">
-        <button class="dropbtn">Projects</button>
-        <div class="dropdown-content">
-          <a href ="pipeline_scripting.html">Pipeline & Scripting</a>
+        <button type="button" class="dropbtn" aria-expanded="false" aria-controls="menu-experience">
+          Experience <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-content" id="menu-experience">
+          <a href="halo_exp.html">Halo Studios</a>
+          <a href="shrapnel_exp.html" aria-current="page">Neon Machine</a>
+          <a href="byu_exp.html">BYU</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="dropbtn" aria-expanded="false" aria-controls="menu-projects">
+          Projects <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-content" id="menu-projects">
+          <a href="pipeline_scripting.html">Pipeline & Scripting</a>
           <a href="https://github.com/SnoPants/ds_studio_pip/tree/main">DS Studio</a>
         </div>
       </div>
-      </nav>
-    </header>
+    </nav>
+  </header>
 
-    <section class ="blog">
-      <img src="assets/icons/shrapnel_orange.png" alt="SHRAPNEL" class="exp_logo" />
-      <div class="video-wrapper">
-        <iframe src="https://www.youtube.com/embed/buVwtknco-Q?si=hfJ6eObL3u3ZmqdW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <main class="page-main">
+    <section class="panel page-hero">
+      <div class="hero-text">
+        <p class="hero-kicker">Experience</p>
+        <h1 class="hero-title is-orange">Neon Machine Inc.</h1>
+        <p class="hero-role">Associate Technical Animator</p>
+        <p class="hero-meta">August 2023 - September 2024</p>
       </div>
-
-      <div class="video-caption">SHRAPNEL Cinematic Trailer - I was not involved in the production of this trailer.</div>
-
-      <p id="about">
-        During my time at Neon Machine Inc., I worked as a Character Technical Artist. I collaborated with the Character Lead on character systems, technical animation workflows, and supporting integration of characters. For more detailed information about my specific contributions, please check out the <a href="shrapnel_breakdown.html" class="custom-link">Breakdown</a> page.
-      </p>
     </section>
 
-    <script>
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('active');
-    }
-    
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
-    }
-    
-    // optional: close with Escape key
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
-
-  <script>
-    const header = document.querySelector('header');
-    const fadeStart = 100;
-    const fadeEnd = 400;
-
-    window.addEventListener('scroll', () => {
-      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      
-      if (scrollTop > fadeStart) {
-        let fadeProgress = (scrollTop - fadeStart) / (fadeEnd - fadeStart);
-        fadeProgress = Math.min(fadeProgress, 1);
-        header.style.opacity = 1 - fadeProgress;
-      } else {
-        header.style.opacity = 1;
-      }
-    });
-  </script>
-
-  <div id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="">
-  </div>
+    <section class="panel">
+      <div class="panel-head">
+        <h2><img src="assets/icons/shrapnel_orange.png" alt="SHRAPNEL" class="block-logo" /></h2>
+        <a href="shrapnel_breakdown.html" class="button">Breakdown <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="media"><iframe src="https://www.youtube.com/embed/buVwtknco-Q?si=hfJ6eObL3u3ZmqdW" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="video-caption">SHRAPNEL Cinematic Trailer - I was not involved in the production of this trailer.</p>
+      <div class="prose">
+        <p>
+          During my time at Neon Machine Inc., I worked as a Character Technical Artist. I collaborated with the Character Lead on character systems, technical animation workflows, and supporting integration of characters. For more detailed information about my specific contributions, please check out the <a href="shrapnel_breakdown.html" class="custom-link">Breakdown</a> page.
+        </p>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <img src="assets/icons/ds_logo_white.png" alt="My Demo Reel" class="logo" />
+    <img src="assets/icons/ds_logo_white.png" alt="DS Studio" class="logo" />
     <div class="social-links">
       <a href="https://www.linkedin.com/in/andrew-de-spain/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
       <a href="mailto:drewnimaticanim@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
     </div>
     <p>© 2026 DS Studio</p>
   </footer>
+
+  <script src="site.js?v=1"></script>
 </body>
 </html>
-

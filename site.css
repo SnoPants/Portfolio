@@ -1,0 +1,442 @@
+/* Shared across every page. Loaded after style.css.
+   Header rules are scoped under body.site; sub-page layout under body.page. */
+
+.site {
+  --gap: 1rem;
+  --panel-bg: #1a1a1a;
+  --panel-border: #2a2a2a;
+  --row-hover: #232323;
+  --text: #e0e0e0;
+  --text-dim: #a8a8a8;
+  --muted: #848484;
+  --accent: #00ffff;
+  --hover: rgb(152, 233, 91);
+}
+
+/* ---------- Header: slim single row, logo left / nav right ---------- */
+
+.site header {
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0.6rem clamp(1rem, 3vw, 2rem);
+  font-size: 1.1rem;
+}
+
+.site .brand {
+  display: flex;
+  align-items: center;
+}
+
+.site header .logo {
+  width: auto;
+  height: 34px;
+  margin: 0;
+}
+
+.site nav {
+  margin-top: 0;
+  gap: 1.5rem;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 480px) {
+  .site nav {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.site .dropbtn {
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.45rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.site .nav-home {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0.45rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site .brand {
+  flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+  .page nav {
+    gap: 0.75rem;
+  }
+}
+
+.site .dropbtn:hover,
+.site nav a:hover {
+  transform: none;
+}
+
+.site .dropbtn i {
+  font-size: 0.7em;
+  transition: transform 0.2s ease;
+}
+
+.site .dropdown.open .dropbtn i {
+  transform: rotate(180deg);
+}
+
+.site .dropdown-content {
+  right: 0;
+  top: 100%;
+  min-width: 200px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.site .dropdown-content a {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  font-size: 1.05rem;
+}
+
+.site .dropdown-content a[aria-current="page"] {
+  color: var(--text);
+  background-color: var(--row-hover);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* style.css opens dropdowns on any :hover, which sticks on touch screens.
+   Here: hover only for real mouse pointers, otherwise the site.js .open toggle. */
+.site .dropdown:hover .dropdown-content {
+  display: none;
+}
+
+.site .dropdown.open .dropdown-content {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site .dropdown:hover .dropdown-content {
+    display: block;
+  }
+}
+
+.site a:focus-visible,
+.site button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Sub-page layout (experience + project pages) ---------- */
+
+.page .page-main {
+  --section-gap: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem) 3rem;
+  box-sizing: border-box;
+}
+
+/* Sections are unboxed; a faded rule (same as the homepage divider) sits centred in the gap between them. */
+.page .panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.page .panel + .panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--section-gap) / -2);
+  height: 1.6px;
+  background: linear-gradient(to right, transparent, #545454, transparent);
+}
+
+/* Hero strip: kicker, title, role and dates. A logo image, when present, is the title.
+   The hero is the one sub-page section that keeps its card box. */
+.page .page-hero {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+}
+
+.page .hero-text {
+  min-width: 0;
+}
+
+.page .hero-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.page .hero-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.page .hero-title.is-orange {
+  color: #ff9d00;
+}
+
+.page .hero-title.has-logo {
+  margin-bottom: 0.9rem;
+}
+
+.page .hero-role {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.page .hero-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  color: #7e7e7e;
+}
+
+.page .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.page .hero-logo {
+  display: block;
+  width: auto;
+  max-width: min(100%, 24rem);
+  max-height: 5rem;
+  object-fit: contain;
+}
+
+.page .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.55em 1.1em;
+}
+
+.page .button:hover {
+  transform: translateY(-2px);
+}
+
+/* Section headings: a logo image or a text heading. */
+.page .panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page .block-logo {
+  display: block;
+  width: auto;
+  max-width: min(100%, 22rem);
+  max-height: 4.5rem;
+  object-fit: contain;
+}
+
+/* Tall, near-square logos (Solar Showdown, The Witch's Cat) need more height to read at the same weight. */
+.page .block-logo.is-tall {
+  max-height: 9rem;
+}
+
+.page .panel h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.page .panel h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgb(201, 201, 201);
+}
+
+.page .prose {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #c4c4c4;
+}
+
+.page .prose p {
+  margin: 0 0 0.9em;
+}
+
+.page .prose p:last-child {
+  margin-bottom: 0;
+}
+
+.page .prose .custom-link {
+  font-size: inherit;
+}
+
+.page .video-caption {
+  margin: -0.5rem 0 0;
+  text-align: left;
+}
+
+.page .video-caption .custom-link {
+  font-size: inherit;
+}
+
+.page .credits {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.page .credits p {
+  margin: 0 0 0.4em;
+}
+
+/* Fluid 16:9 video frame (YouTube iframes and <video>). */
+.page .media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.page .media iframe,
+.page .media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+}
+
+/* Image grids. Each image is a button that opens the lightbox. */
+.page .shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.page .shots.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page .shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.page .shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.page .shots .shot {
+  aspect-ratio: 16 / 10;
+}
+
+.page .shots .shot img {
+  object-fit: contain;
+}
+
+.page .shots.is-cover .shot {
+  aspect-ratio: 4 / 3;
+}
+
+.page .shots.is-cover .shot img {
+  object-fit: cover;
+  filter: brightness(0.9);
+}
+
+.page .shot:hover img,
+.page .shot:focus-visible img {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+.page .shot:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .page .page-main {
+    --section-gap: 2.5rem;
+  }
+
+  .page .hero-logo {
+    max-width: 80%;
+    max-height: 3.75rem;
+  }
+
+  .page .block-logo.is-tall {
+    max-height: 7rem;
+  }
+
+  .page .shots,
+  .page .shots.cols-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page .shots.is-cover {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    transition: none !important;
+  }
+}

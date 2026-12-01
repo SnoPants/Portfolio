@@ -1,0 +1,7 @@
+{
+  "_readme": "Per-post tile tweaks, keyed by ArtStation link. thumb: your own tile image (assets/art/feed/<file> or an https URL; the lightbox still opens the ArtStation image). position: crop focus, CSS object-position (e.g. 'center 20%', 'left top'). zoom: 1-3. video: an https .mp4 URL; the tile shows a frame from it, gets a play badge, and the lightbox plays it. frame: which second of the video the tile shows (default 1). live: true makes the tile play the video (muted, looping, only while on screen, off for reduced motion). Empty values use the defaults. The daily feed Action never edits this file.",
+  "https://www.artstation.com/artwork/ob6dqm": { "thumb": "", "position": "", "zoom": 1, "video": "https://cdn.artstation.com/p/video_sources/001/399/487/deom.mp4", "frame": 7.4, "live": false },
+  "https://www.artstation.com/artwork/elxVVZ": { "thumb": "", "position": "", "zoom": 1.4, "video": "https://cdn.artstation.com/p/video_sources/001/355/305/cosine-functionas.mp4", "frame": 0.5, "live": false },
+  "https://www.artstation.com/artwork/g0wZPE": { "thumb": "", "position": "", "zoom": 1, "video": "https://cdn.artstation.com/p/video_sources/001/310/477/ichido-wiz.mp4", "frame": 4, "live": false },
+  "https://www.artstation.com/artwork/elgEED": { "thumb": "", "position": "", "zoom": 1, "video": "https://cdn.artstation.com/p/video_sources/001/310/341/despain-meh-meh-meh-final.mp4", "frame": 0.7, "live": false }
+}

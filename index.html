@@ -7,7 +7,9 @@
   <meta name="robots" content="noai, noimageai">
   <meta name="CCBot" content="nofollow">
   <link rel="stylesheet" href="style.css?v=3" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Rajdhani&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=5" />
+  <link rel="stylesheet" href="home.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Andrew De Spain Portfolio">
@@ -22,165 +24,193 @@
   <meta name="twitter:description" content="Technical Animation • Rigging • Integration • Python • Pipelines • Unreal Engine • Maya">
   <meta name="twitter:image" content="https://dstechart.com/assets/reference/ds_card.png">
 </head>
-<body>
+<body class="site home">
   <header>
-    <img src="assets/icons/ds_logo_white.png" alt="My Demo Reel" class="logo" />
+    <a href="index.html" class="brand" aria-label="DS Studio home">
+      <img src="assets/icons/ds_logo_white.png" alt="DS Studio" class="logo" />
+    </a>
     <nav>
       <div class="dropdown">
-        <button class="dropbtn">Experience</button>
-        <div class="dropdown-content">
+        <button type="button" class="dropbtn" aria-expanded="false" aria-controls="menu-experience">
+          Experience <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-content" id="menu-experience">
           <a href="halo_exp.html">Halo Studios</a>
           <a href="shrapnel_exp.html">Neon Machine</a>
           <a href="byu_exp.html">BYU</a>
         </div>
       </div>
       <div class="dropdown">
-        <button class="dropbtn">Projects</button>
-        <div class="dropdown-content">
-          <a href ="pipeline_scripting.html">Pipeline & Scripting</a>
+        <button type="button" class="dropbtn" aria-expanded="false" aria-controls="menu-projects">
+          Projects <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-content" id="menu-projects">
+          <a href="pipeline_scripting.html">Pipeline & Scripting</a>
           <a href="https://github.com/SnoPants/ds_studio_pip/tree/main">DS Studio</a>
         </div>
       </div>
     </nav>
   </header>
 
-  <section id="demo">
-    <h1>Technical Demo Reel</h1>
-    <div class="video-wrapper">
-    <iframe
-      width="100%"
-      height="600"
-      src="https://www.youtube.com/embed/dGKTZwN5L_s?si=BCjg6kjjZXRCdPUN"
-      title="Technical Demo Reel"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-</div>
-    <div class="video-caption">My current demo reel. This showcases my technical experience with character integration and animation workflows.</div>
-  </section>
+  <main class="bento">
+    <section class="panel panel-intro" aria-labelledby="intro-name">
+      <div class="intro-main">
+        <h1 id="intro-name" class="intro-name">Andrew De Spain</h1>
+        <p class="intro-title">Technical Animator / Technical Artist</p>
+        <div class="intro-bio">
+          <p>I'm an artist who went down the technical rabbit hole and never really came back. I enjoy figuring out how things work, how to make them work better, and building tools to solve problems that don't have an obvious solution.</p>
+          <p>My background is in character and vehicle rigging, real-time 3D, animation systems, and Python tool development. At Halo Studios, I helped bring vehicles to life in Unreal Engine, retargeted over 2,000 legacy animations, and took a 14-hour batch import process down to 10 minutes. I've also built custom rigging systems, developed pipelines between Maya and Unreal, and contributed to two College Emmy-winning animated films.</p>
+          <p>What I enjoy most is being handed a challenging problem, learning whatever I need to solve it, and building something that makes a difference.</p>
+        </div>
+        <div class="intro-actions">
+          <a href="assets/files/AndrewDeSpain_Resume_TechnicalAnimatorArtist.pdf" class="button" target="_blank" rel="noopener">
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Resume
+          </a>
+          <a href="https://www.linkedin.com/in/andrew-de-spain/" class="button button-icon" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="mailto:drewnimaticanim@gmail.com" class="button button-icon" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+      <ul class="intro-stack" aria-label="Core tools">
+        <li><img src="assets/icons/maya_white.png" alt="" /> Maya</li>
+        <li><img src="assets/icons/unreal_white.png" alt="" /> Unreal Engine</li>
+        <li><img src="assets/icons/python_white.png" alt="" /> Python</li>
+      </ul>
+    </section>
 
-  <section id="about">
-    <h2 class="about-name">Andrew De Spain</h2>
-    <p>I'm a Technical Animator/Artist with a strong technical foundation in Autodesk Maya and Unreal Engine, as well as experience with other 3D software, and a passion for learning new tools and workflows. 
-      I'm excited about emerging technologies in the animation and game industry. I maintain strong proficiency in Python for tool development, workflow automation, 
-      and pipeline support. I'm adaptable, resourceful, and continuously seek opportunities to learn new skills and solve challenging technical problems.
-    </p>
-    <p>I have a passion for art, playing sports, playing video games, and Magic the Gathering. Thanks for visiting! Feel free to explore my portfolio or reach out if you'd like to connect!
-    </p>
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/andrew-de-spain/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="mailto:drewnimaticanim@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-    </div>
-  </section>
+    <section class="panel panel-reel" aria-labelledby="reel-title">
+      <h2 id="reel-title" class="panel-title">Technical Demo Reel</h2>
+      <div class="reel-frame">
+        <iframe
+          src="https://www.youtube.com/embed/dGKTZwN5L_s?si=BCjg6kjjZXRCdPUN"
+          title="Technical Demo Reel"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-caption">My current demo reel. This showcases my technical experience with character integration and animation workflows.</p>
+    </section>
 
-  <section>
-    <h2>Studio Experience</h2>
-    <div class="experience-grid">
-      <div class="card">
-        <a href="halo_exp.html" style="text-decoration: none; color: inherit;">
-          <img src="assets/icons/halo_studios.png" alt="Halo Studios Logo" class="logo" />
-          <div class="card-text">December 2024 - Present</div>
-          <div class="card-tooltip">(click to view experience)</div>
+    <div class="bento-divider" aria-hidden="true"></div>
+
+    <section class="panel panel-exp" aria-labelledby="exp-title">
+      <h2 id="exp-title" class="panel-title">Studio Experience</h2>
+      <ul class="link-list">
+        <li>
+          <a href="halo_exp.html" class="link-row">
+            <span class="row-media"><img src="assets/icons/halo_studios.png" alt="Halo Studios" /></span>
+            <span class="row-text">
+              <span class="row-title">Technical Artist</span>
+              <span class="row-meta">December 2024 - Present</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="shrapnel_exp.html" class="link-row">
+            <span class="row-media"><img src="assets/icons/shrapnel_orange.png" alt="Neon Machine — Shrapnel" /></span>
+            <span class="row-text">
+              <span class="row-title">Associate Technical Animator</span>
+              <span class="row-meta">August 2023 - September 2024</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="byu_exp.html" class="link-row">
+            <span class="row-media"><img src="assets/icons/byu_white.png" alt="BYU" /></span>
+            <span class="row-text">
+              <span class="row-title">Rigger · Research Assistant</span>
+              <span class="row-meta">January 2020 - May 2023</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel panel-tools" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="panel-title">Tools &amp; Projects</h2>
+      <ul class="link-list">
+        <li>
+          <a href="pipeline_scripting.html" class="link-row">
+            <span class="row-media row-thumb"><img src="assets/reference/tech/auto-rigger_ik_fk_ui.png" alt="" /></span>
+            <span class="row-text">
+              <span class="row-title">Pipeline &amp; Scripting</span>
+              <span class="row-sub">Auto-rigger &amp; mesh distributor tools</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SnoPants/ds_studio_pip/tree/main" class="link-row" target="_blank" rel="noopener">
+            <span class="row-media row-thumb is-logo"><img src="assets/icons/ds_logo_white.png" alt="" /></span>
+            <span class="row-text">
+              <span class="row-title">DS Studio<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+              <span class="row-sub">WIP auto-rigger &amp; pipeline toolkit on GitHub</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="halo_breakdown.html" class="link-row">
+            <span class="row-media row-thumb"><img src="assets/breakdowns/halo/damage_breakdown.png" alt="" loading="lazy" /></span>
+            <span class="row-text">
+              <span class="row-title">Halo Breakdown</span>
+              <span class="row-sub">Character, vehicle &amp; damage integration</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="shrapnel_breakdown.html" class="link-row">
+            <span class="row-media row-thumb"><img src="assets/reference/shrapnel_screenshot2.png" alt="" loading="lazy" /></span>
+            <span class="row-text">
+              <span class="row-title">Shrapnel Breakdown</span>
+              <span class="row-sub">Skinning, integration &amp; rendering</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel panel-art" aria-labelledby="art-title">
+      <div class="panel-head">
+        <h2 id="art-title" class="panel-title">Artwork</h2>
+        <a href="https://www.artstation.com/snopants" class="panel-link" target="_blank" rel="noopener">
+          ArtStation <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
         </a>
       </div>
-      <div class="card">
-        <a href="shrapnel_exp.html" style="text-decoration: none; color: inherit;">
-          <img src="assets/icons/shrapnel_orange.png" alt="Shrapnel Logo" class="logo" />
-          <div class="card-text">August 2023 - September 2024</div>
-          <div class="card-tooltip">(click to view experience)</div>
-        </a>
+      <div class="art-scroll">
+        <!-- Hand-added pieces always come first. ArtStation feed tiles (assets/data/artstation.json)
+             are appended after these by script; add data-link="<artstation url>" to skip a duplicate. -->
+        <div id="art-grid" class="art-grid">
+          <button type="button" class="art-thumb" data-full="assets/art/dave_east.jpeg" data-title="Dave East"><img src="assets/art/dave_east.jpeg" alt="" loading="lazy" decoding="async" /><span class="art-title">Dave East</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/jocko.jpeg" data-title="Jocko"><img src="assets/art/jocko.jpeg" alt="" loading="lazy" decoding="async" /><span class="art-title">Jocko</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/evander.png" data-title="Evander"><img src="assets/art/evander.png" alt="" loading="lazy" decoding="async" /><span class="art-title">Evander</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/doc.jpg" data-title="Doc"><img src="assets/art/doc.jpg" alt="" loading="lazy" decoding="async" /><span class="art-title">Doc</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/atlas.jpg" data-title="Atlas"><img src="assets/art/atlas.jpg" alt="" loading="lazy" decoding="async" /><span class="art-title">Atlas</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/method_man.png" data-title="Method Man"><img src="assets/art/method_man.png" alt="" loading="lazy" decoding="async" /><span class="art-title">Method Man</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/tank.jpg" data-title="Tank"><img src="assets/art/tank.jpg" alt="" loading="lazy" decoding="async" /><span class="art-title">Tank</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/jeff_bridges.jpg" data-title="Jeff Bridges"><img src="assets/art/jeff_bridges.jpg" alt="" loading="lazy" decoding="async" /><span class="art-title">Jeff Bridges</span></button>
+          <button type="button" class="art-thumb" data-full="assets/art/gary_oldman.jpg" data-title="Gary Oldman"><img src="assets/art/gary_oldman.jpg" alt="" loading="lazy" decoding="async" /><span class="art-title">Gary Oldman</span></button>
+        </div>
       </div>
-      <div class="card">
-        <a href="byu_exp.html" style="text-decoration: none; color: inherit;">
-          <img src="assets/icons/byu_white.png" alt="BYU Logo" class="logo" />
-          <div class="card-text">January 2020 - May 2023</div>
-          <div class="card-tooltip">(click to view experience)</div>
-        </a>
-      </div>
-    </div>
-    <a href="assets/files/AndrewDeSpain_Resume_TechnicalAnimatorArtist.pdf" class="button" target="_blank">Download CV / Resume</a>
-  </section>
-
-  <section id="paintings-section">
-    <h2>Additional Artwork</h2>
-      <section id="blurb">
-        <p>This section is included to showcase my artistic ability. While my portfolio primarily focuses on technical ability, I believe maintaining and improving my artistic skills enhances my overall technical artistry. This section is intended to 
-          complement and to not distract from the core of my work, demonstrating my ongoing commitment to creative growth.</p>
-      </section>
-      <div id="gallery-container"></div>
-  </section>
-
-  <script>
-    // Dynamically populate the gallery section/////
-    const galleryContainer = document.getElementById('gallery-container');
-    const imageFiles = [
-      "dave_east.jpeg",
-      "jocko.jpeg",
-      "evander.png",
-      "doc.jpg",
-      "atlas.jpg",
-      "method_man.png",
-      "tank.jpg",
-      "jeff_bridges.jpg",
-      "gary_oldman.jpg"
-    ];
-  
-    imageFiles.forEach(file => {
-      const link = document.createElement('a'); // Create a link element
-
-  
-      const img = document.createElement('img'); // Create an image element
-      img.src = `assets/art/${file}`;
-      img.onclick = () => openLightbox(`assets/art/${file}`);
-      img.className = 'gallery-img';
-  
-      link.appendChild(img); // Nest the image inside the link
-      galleryContainer.appendChild(link); // Add the link to the gallery container
-    });
-  </script>
-
-  <script>
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('active');
-    }
-    
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
-    }
-    
-    // optional: close with Escape key
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
-
-  <script>
-    const header = document.querySelector('header');
-    const fadeStart = 100;
-    const fadeEnd = 400;
-
-    window.addEventListener('scroll', () => {
-      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      
-      if (scrollTop > fadeStart) {
-        let fadeProgress = (scrollTop - fadeStart) / (fadeEnd - fadeStart);
-        fadeProgress = Math.min(fadeProgress, 1);
-        header.style.opacity = 1 - fadeProgress;
-      } else {
-        header.style.opacity = 1;
-      }
-    });
-  </script>
+      <button type="button" class="button art-more" hidden>Show more</button>
+    </section>
+  </main>
 
   <div id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="">
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <video id="lightbox-video" controls disablepictureinpicture muted playsinline loop preload="none" hidden></video>
+      <figcaption id="lightbox-caption" hidden>
+        <span id="lightbox-title"></span>
+        <a id="lightbox-link" href="#" target="_blank" rel="noopener">View on ArtStation →</a>
+      </figcaption>
+    </figure>
   </div>
 
   <footer>
-    <img src="assets/icons/ds_logo_white.png" alt="My Demo Reel" class="logo" />
+    <img src="assets/icons/ds_logo_white.png" alt="DS Studio" class="logo" />
     <div class="social-links">
       <a href="https://www.linkedin.com/in/andrew-de-spain/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
       <a href="mailto:drewnimaticanim@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
@@ -188,5 +218,200 @@
     <p>© 2026 DS Studio</p>
   </footer>
 
+  <script>
+    const artGrid = document.getElementById('art-grid');
+    const artScroll = document.querySelector('.art-scroll');
+    const artMore = document.querySelector('.art-more');
+    const mobileArt = window.matchMedia('(max-width: 640px)');
+    const MOBILE_ART_LIMIT = 9;
+
+    const isHttps = url => typeof url === 'string' && url.startsWith('https://');
+    const isLocalAsset = url => typeof url === 'string' && /^assets\/[\w\-./]+$/.test(url) && !url.includes('..');
+    const fetchJson = url => fetch(url, { cache: 'no-cache' })
+      .then(response => (response.ok ? response.json() : null))
+      .catch(() => null);
+
+    // Hand-edited per-post tweaks from assets/data/artstation-overrides.json (keyed by post link).
+    function readOverride(overrides, link) {
+      const entry = overrides && typeof overrides[link] === 'object' ? overrides[link] : {};
+      const zoom = Number(entry.zoom);
+      const frame = Number(entry.frame);
+      return {
+        thumb: isHttps(entry.thumb) || isLocalAsset(entry.thumb) ? entry.thumb : null,
+        position: typeof entry.position === 'string' ? entry.position.trim() : '',
+        zoom: zoom > 1 && zoom <= 3 ? zoom : 1,
+        video: isHttps(entry.video) ? entry.video : '',
+        frame: Number.isFinite(frame) && frame >= 0 ? frame : 1,
+        live: entry.live === true
+      };
+    }
+
+    // Video tiles show a frame taken from the mp4 itself (#t=<frame>), loaded once the tile is
+    // on screen. "live": true plays it instead (paused off-screen; reduced motion keeps the frame).
+    // The ArtStation still stays underneath as the fallback until the frame is ready.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const videoThumbObserver = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+          const live = target.dataset.live === 'true' && !reduceMotion.matches;
+          if (!isIntersecting) return live && target.pause();
+          if (!target.getAttribute('src')) target.src = target.dataset.src;
+          if (live) target.play().catch(() => {});
+        }), { rootMargin: '200px 0px', threshold: 0.01 })
+      : null;
+
+    function addVideoThumb(thumb, img, override) {
+      if (!videoThumbObserver) return;
+      const video = document.createElement('video');
+      video.className = 'art-frame';
+      video.dataset.src = `${override.video}#t=${override.frame}`;
+      video.dataset.live = override.live;
+      video.muted = true;
+      video.loop = override.live;
+      video.playsInline = true;
+      video.disablePictureInPicture = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-hidden', 'true');
+      video.style.cssText = img.style.cssText;
+      video.addEventListener('loadeddata', () => video.classList.add('is-ready'), { once: true });
+      video.addEventListener('error', () => { videoThumbObserver.unobserve(video); video.remove(); }, { once: true });
+      thumb.insertBefore(video, img.nextSibling);
+      videoThumbObserver.observe(video);
+    }
+
+    function createFeedTile(item, override) {
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'art-thumb';
+      thumb.dataset.full = item.image;
+      thumb.dataset.title = item.title;
+      thumb.dataset.link = item.link;
+
+      const img = document.createElement('img');
+      img.src = override.thumb || (isHttps(item.thumb) ? item.thumb : item.image);
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (override.position) img.style.objectPosition = override.position;
+      if (override.zoom !== 1) img.style.setProperty('--zoom', override.zoom);
+      img.addEventListener('error', () => { img.src = item.image; }, { once: true });
+
+      const title = document.createElement('span');
+      title.className = 'art-title';
+      title.textContent = item.title;
+
+      thumb.append(img, title);
+      if (override.video) {
+        thumb.dataset.video = override.video;
+        const badge = document.createElement('span');
+        badge.className = 'art-play';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = '<i class="fa-solid fa-play"></i>';
+        thumb.appendChild(badge);
+        addVideoThumb(thumb, img, override);
+      }
+      return thumb;
+    }
+
+    function appendFeed(data, overrides) {
+      const items = data && Array.isArray(data.items) ? data.items : [];
+      const seen = new Set([...artGrid.querySelectorAll('[data-link]')].map(t => t.dataset.link));
+      items
+        .filter(item => item && isHttps(item.link) && isHttps(item.image))
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        .forEach(item => {
+          if (seen.has(item.link)) return;
+          seen.add(item.link);
+          const tile = { ...item, title: String(item.title || 'Untitled') };
+          artGrid.appendChild(createFeedTile(tile, readOverride(overrides, item.link)));
+        });
+    }
+
+    function updateArtMore() {
+      const collapsed = mobileArt.matches && !artGrid.classList.contains('show-all');
+      artMore.hidden = !(collapsed && artGrid.children.length > MOBILE_ART_LIMIT);
+    }
+
+    function updateArtFade() {
+      const remaining = artScroll.scrollHeight - artScroll.clientHeight - artScroll.scrollTop;
+      artScroll.classList.toggle('has-more', remaining > 2);
+      artScroll.classList.toggle('has-more-top', artScroll.scrollTop > 2);
+    }
+
+    artGrid.addEventListener('click', e => {
+      const thumb = e.target.closest('.art-thumb');
+      if (thumb) openLightbox(thumb.dataset.full, thumb.dataset.title, thumb.dataset.link, thumb.dataset.video);
+    });
+
+    artMore.addEventListener('click', () => {
+      artGrid.classList.add('show-all');
+      updateArtMore();
+      artGrid.children[MOBILE_ART_LIMIT].focus();
+    });
+
+    artScroll.addEventListener('scroll', updateArtFade, { passive: true });
+    window.addEventListener('resize', updateArtFade);
+    mobileArt.addEventListener('change', () => { updateArtMore(); updateArtFade(); });
+
+    Promise.all([fetchJson('assets/data/artstation.json'), fetchJson('assets/data/artstation-overrides.json')])
+      .then(([feed, overrides]) => appendFeed(feed, overrides))
+      .catch(() => {})
+      .finally(() => { updateArtMore(); updateArtFade(); });
+  </script>
+
+  <script>
+    let lightboxOpener = null;
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+
+    // Clicks on the video controls must not reach the backdrop's close handler.
+    lightboxVideo.addEventListener('click', e => e.stopPropagation());
+
+    function showLightboxMedia(src, title, video) {
+      const isVideo = isHttps(video);
+      lightboxImg.hidden = isVideo;
+      lightboxVideo.hidden = !isVideo;
+      if (isVideo) {
+        lightboxImg.removeAttribute('src');
+        lightboxVideo.src = video;
+        lightboxVideo.setAttribute('aria-label', title || 'Artwork video');
+        lightboxVideo.play().catch(() => {});
+      } else {
+        lightboxImg.src = src;
+        lightboxImg.alt = title || '';
+      }
+    }
+
+    function stopLightboxVideo() {
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+      lightboxVideo.hidden = true;
+    }
+
+    function openLightbox(src, title, link, video) {
+      lightboxOpener = document.activeElement;
+      const showCaption = isHttps(link);
+      showLightboxMedia(src, title, video);
+      document.getElementById('lightbox-title').textContent = title || '';
+      document.getElementById('lightbox-link').href = showCaption ? link : '#';
+      document.getElementById('lightbox-caption').hidden = !showCaption;
+      document.getElementById('lightbox').classList.add('active');
+      if (showCaption) document.getElementById('lightbox-link').focus();
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      if (!lightbox.classList.contains('active')) return;
+      lightbox.classList.remove('active');
+      stopLightboxVideo();
+      if (lightboxOpener) lightboxOpener.focus();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+  <script src="site.js?v=1"></script>
 </body>
-</html> 
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halo Experience</title>
+  <meta name="robots" content="noai, noimageai">
+  <meta name="CCBot" content="nofollow">
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Rajdhani&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+      <button class="back-button" onclick="history.back()">← Back</button>
+      <img src="assets/icons/ds_logo_white.png" alt="Experience1" class="logo" style="width: 75px; height: auto;" />
+      <img src="assets/icons/halo_studios.png" alt="Halo Studios" class="logo" />
+      <nav>
+        <a href="index.html">Home</a>
+        <div class="dropdown">
+          <button class="dropbtn">Experience</button>
+          <div class="dropdown-content">
+            <a href="shrapnel_exp.html">Neon Machine</a>
+            <a href="byu_exp.html">BYU</a>
+          </div>
+        </div>
+        <div class="dropdown">
+        <button class="dropbtn">Projects</button>
+          <div class="dropdown-content">
+            <a href ="pipeline_scripting.html">Pipeline & Scripting</a>
+            <a href="https://github.com/SnoPants/ds_studio_pip/tree/main">DS Studio</a>
+        </div>
+      </div>
+      </nav>
+    </header>
+
+    <section class ="blog">
+      <img src="assets/icons/halo_logo.PNG" alt="Halo Campaign Evolved" class="exp_logo" />
+      <div class="video-wrapper">
+        <iframe width="1840" height="1035" src="https://www.youtube.com/embed/0MxBFXH2a_U?si=vAUjSLaIIyq2-mHA" title="Halo: Campaign Evolved | Story Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <div class="video-caption">Visit the <a href="https://store.steampowered.com/app/2806050/Halo_Campaign_Evolved/" class="custom-link" target="_blank" style="font-size: 0.9rem;">Steam Page</a> to learn more about the project I’m currently involved in.</div>
+
+      <p id="about">
+        Halo: Campaign Evolved was my first project at Halo Studios. I contributed to technical animation and character systems on a modern reimagining of a classic title. For more detailed information about my specific contributions, please check out the <a href="halo_breakdown.html" class="custom-link">Breakdown</a> page.
+      </p>
+    </section>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+    
+    // optional: close with Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+
+  <footer>
+    <img src="assets/icons/ds_logo_white.png" alt="My Demo Reel" class="logo" />
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/andrew-de-spain/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="mailto:drewnimaticanim@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <p>© 2026 DS Studio</p>
+  </footer>
+    
