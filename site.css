@@ -310,6 +310,13 @@
   font-size: inherit;
 }
 
+/* Keeps a button at its natural width inside the column-flex panel. */
+.page .panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 .page .video-caption {
   margin: -0.5rem 0 0;
   text-align: left;

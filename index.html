@@ -7,7 +7,7 @@
   <meta name="robots" content="noai, noimageai">
   <meta name="CCBot" content="nofollow">
   <link rel="stylesheet" href="style.css?v=3" />
-  <link rel="stylesheet" href="site.css?v=5" />
+  <link rel="stylesheet" href="site.css?v=6" />
   <link rel="stylesheet" href="home.css?v=9" />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -180,8 +180,8 @@
         </a>
       </div>
       <div class="art-scroll">
-        <!-- Hand-added pieces always come first. ArtStation feed tiles (assets/data/artstation.json)
-             are appended after these by script; add data-link="<artstation url>" to skip a duplicate. -->
+        <!-- ArtStation feed tiles (assets/data/artstation.json) are inserted before these by script, newest first;
+             hand-added pieces follow. Add data-link="<artstation url>" to a hand tile to skip a duplicate. -->
         <div id="art-grid" class="art-grid">
           <button type="button" class="art-thumb" data-full="assets/art/dave_east.jpeg" data-title="Dave East"><img src="assets/art/dave_east.jpeg" alt="" loading="lazy" decoding="async" /><span class="art-title">Dave East</span></button>
           <button type="button" class="art-thumb" data-full="assets/art/jocko.jpeg" data-title="Jocko"><img src="assets/art/jocko.jpeg" alt="" loading="lazy" decoding="async" /><span class="art-title">Jocko</span></button>
@@ -312,18 +312,24 @@
       return thumb;
     }
 
-    function appendFeed(data, overrides) {
+    const postTime = item => Date.parse(item.date) || 0;
+    const newestFirst = (a, b) => (postTime(b) - postTime(a)) || String(b.date).localeCompare(String(a.date));
+
+    // Feed tiles go ahead of the hand-added tiles, newest post first.
+    function insertFeed(data, overrides) {
       const items = data && Array.isArray(data.items) ? data.items : [];
       const seen = new Set([...artGrid.querySelectorAll('[data-link]')].map(t => t.dataset.link));
+      const tiles = document.createDocumentFragment();
       items
         .filter(item => item && isHttps(item.link) && isHttps(item.image))
-        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        .sort(newestFirst)
         .forEach(item => {
           if (seen.has(item.link)) return;
           seen.add(item.link);
           const tile = { ...item, title: String(item.title || 'Untitled') };
-          artGrid.appendChild(createFeedTile(tile, readOverride(overrides, item.link)));
+          tiles.appendChild(createFeedTile(tile, readOverride(overrides, item.link)));
         });
+      artGrid.insertBefore(tiles, artGrid.firstChild);
     }
 
     function updateArtMore() {
@@ -353,7 +359,7 @@
     mobileArt.addEventListener('change', () => { updateArtMore(); updateArtFade(); });
 
     Promise.all([fetchJson('assets/data/artstation.json'), fetchJson('assets/data/artstation-overrides.json')])
-      .then(([feed, overrides]) => appendFeed(feed, overrides))
+      .then(([feed, overrides]) => insertFeed(feed, overrides))
       .catch(() => {})
       .finally(() => { updateArtMore(); updateArtFade(); });
   </script>
